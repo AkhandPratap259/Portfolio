@@ -1,6 +1,6 @@
-# AKHAND. — Kinetic Portfolio
+# Akhand Pratap — Portfolio
 
-An interactive portfolio for Akhand Pratap, MERN Stack Developer — 21 real project screenshots, a project theatre, a physics skills playground, a terminal, and a dark/light theme. Plain HTML, CSS and JavaScript. No build step, no CDN, no npm.
+Personal portfolio of Akhand Pratap, MERN Stack Developer.
 
 ## Run locally
 
