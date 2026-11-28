@@ -1,0 +1,14 @@
+/* Pointer and accessibility effects: JS owns continuously animated transforms. */
+@media(hover:hover) and (pointer:fine){.feature-card .feature-preview{will-change:transform}.magnetic{will-change:transform}.project-row .project-title{will-change:transform}}
+.feature-card:hover{border-color:#b9a88f}.feature-card:hover .feature-info h3{color:#322c27}.preview-art::after{content:'';position:absolute;z-index:4;inset:0;pointer-events:none;background:var(--paper);transform:translateX(0);transition:transform .85s var(--ease)}.feature-card.visible .preview-art::after{transform:translateX(101%)}.detail-preview .preview-art::after,.project-hover .preview-art::after{display:none}
+.physics-tile{transition:none!important}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.hero-scroll-cue{animation:none}.opening{display:none}.physics-world .physics-tile{transition:none!important}.preview-art::after{transform:translateX(101%)!important}}
+html.motion-off .opening,html.motion-off .custom-cursor,html.motion-off #hero-particles{display:none!important}html.motion-off .marquee-track{animation:none!important}html.motion-off .preview-art::after{transform:translateX(101%)!important}html.motion-off .hero-scroll-cue{animation:none}html.motion-off .orbit-node{transform:none!important}html.motion-off .stage-card{transform:none!important}html.motion-off .physics-tile{transform:none!important;position:relative!important;left:auto!important;top:auto!important;display:inline-flex!important;margin:6px!important}html.motion-off .physics-world{display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px;padding:18px;overflow:auto;touch-action:auto}html.motion-off .physics-watermark{opacity:.15}
+.terminal-window.alt-terminal{background:var(--paper);color:var(--ink)}.alt-terminal .terminal-top,.alt-terminal .terminal-output,.alt-terminal .terminal-input-form,.alt-terminal .terminal-quick{border-color:var(--rule)}.alt-terminal .terminal-input-form input{color:var(--ink)}.alt-terminal .terminal-muted{color:var(--muted)}.alt-terminal .terminal-response{color:var(--ink)}.alt-terminal .terminal-quick button{background:#e1d9ce;color:var(--ink);border-color:#b0a79a}
+.hero-char{display:inline-block;will-change:transform}.opening.skip-opening{display:none}
+/* Orbit positions are JS-driven; don't retain fallback right/bottom constraints. */
+.orbit-node{right:auto!important;bottom:auto!important}
+.aware-card,.aware-text,.road-wrap,.beyond-grid,.beyond-grid article{min-width:0}
+@media(max-width:1000px){.aware-card{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.beyond-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.aware-text h3{font-size:clamp(3.7rem,15vw,5.8rem)}.beyond-grid h3{font-size:clamp(2.2rem,9vw,3.4rem)}}

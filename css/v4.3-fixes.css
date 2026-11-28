@@ -1,0 +1,12 @@
+/* V4.3 targeted fix: kinetic mosaic project transitions. */
+.theatre-photo{isolation:isolate}
+.theatre-mosaic{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:visible;transform-style:preserve-3d}
+.theatre-mosaic-tile{position:absolute;background-repeat:no-repeat;backface-visibility:hidden;will-change:transform,opacity;box-shadow:0 0 .5px #0005}
+.theatre-photo .theatre-film-sweep{pointer-events:none;z-index:6}
+html.motion-off .theatre-mosaic{display:none!important}
+@media(prefers-reduced-motion:reduce){.theatre-mosaic{display:none!important}}
+
+/* X-RAY already existed in the UI; restore its intended visible toggle. */
+body.is-xray main section .container{outline:1px dashed rgba(217,255,101,.50);outline-offset:-1px}
+body.is-xray main .section-header,body.is-xray main .hero-grid,body.is-xray main .feature-card,body.is-xray main .skills-interactive-grid{outline:1px dashed rgba(217,255,101,.52);outline-offset:2px}
+body.is-xray #xray-toggle{background:var(--signal)!important;color:#101412!important;border-color:var(--signal)!important}

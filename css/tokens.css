@@ -1,0 +1,5 @@
+@font-face{font-family:InterLocal;src:url('../assets/fonts/inter-latin.woff2') format('woff2');font-display:swap;font-style:normal;font-weight:100 900}
+@font-face{font-family:Instrument;src:url('../assets/fonts/instrument-regular.woff2') format('woff2');font-display:swap;font-style:normal;font-weight:400}
+@font-face{font-family:Instrument;src:url('../assets/fonts/instrument-italic.woff2') format('woff2');font-display:swap;font-style:italic;font-weight:400}
+@font-face{font-family:Plex;src:url('../assets/fonts/plex-mono.woff2') format('woff2');font-display:swap;font-style:normal;font-weight:400}
+:root{--ink:#111211;--ink2:#1b1d1b;--paper:#f7f3eb;--paper2:#ede8dd;--signal:#f16a44;--signal-dark:#ad4222;--muted:#6c665e;--muted-dark:#b8b2aa;--rule:#d9d2c7;--rule-dark:#383b36;--font-sans:InterLocal,Inter,system-ui,sans-serif;--font-serif:Instrument,Georgia,serif;--font-mono:Plex,ui-monospace,Consolas,monospace;--nav-h:78px;--gutter:clamp(20px,4.7vw,84px);--container:1510px;--ease:cubic-bezier(.18,.72,.19,1)}

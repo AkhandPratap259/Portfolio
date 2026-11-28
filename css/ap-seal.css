@@ -1,0 +1,17 @@
+/* Animated AP identity only; About layout, wording and spacing are untouched. */
+#about .ap-signature{position:relative;max-width:260px;isolation:isolate;transform-origin:center;filter:drop-shadow(0 15px 18px rgba(0,0,0,.30));}
+#about .ap-signature::before{content:"";position:absolute;inset:-11%;border-radius:50%;background:radial-gradient(circle,#b9ff5440 0%,#b9ff5410 35%,transparent 71%);filter:blur(7px);opacity:.7;pointer-events:none;z-index:-1;}
+#about .ap-signature svg{display:block;width:100%;height:auto;overflow:visible;}
+#about .ap-signature .ap43-shadow{filter:drop-shadow(0 8px 9px #05070970)}
+#about .ap-signature .ap43-dial{transform-origin:160px 160px;animation:ap43-turn 28s linear infinite;}
+#about .ap-signature .ap43-orbit{transform-origin:160px 160px;animation:ap43-orbit 8s linear infinite;filter:drop-shadow(0 0 4px #cfff6a80);}
+#about .ap-signature .ap43-letter-a,#about .ap-signature .ap43-letter-p{stroke-dasharray:450;stroke-dashoffset:450;animation:ap43-sign 1.6s cubic-bezier(.2,.8,.16,1) .12s both;}
+#about .ap-signature .ap43-letter-p{animation-delay:.32s;}
+#about .ap-signature .ap43-satellite{transform-origin:160px 160px;animation:ap43-turn 11s linear infinite reverse;}
+#about .ap-signature:hover .ap43-orbit{animation-duration:3.8s;filter:drop-shadow(0 0 9px #d9ff65);}
+#about .ap-signature:hover::before{opacity:1;}
+@keyframes ap43-sign{0%{stroke-dashoffset:450;opacity:.3}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes ap43-turn{to{transform:rotate(360deg)}}
+@keyframes ap43-orbit{0%{stroke-dashoffset:0;transform:rotate(-27deg)}100%{stroke-dashoffset:-845;transform:rotate(-27deg)}}
+@media(prefers-reduced-motion:reduce){#about .ap-signature .ap43-dial,#about .ap-signature .ap43-orbit,#about .ap-signature .ap43-satellite,#about .ap-signature .ap43-letter-a,#about .ap-signature .ap43-letter-p{animation:none!important;stroke-dashoffset:0!important;}}
+html.motion-off #about .ap-signature .ap43-dial,html.motion-off #about .ap-signature .ap43-orbit,html.motion-off #about .ap-signature .ap43-satellite,html.motion-off #about .ap-signature .ap43-letter-a,html.motion-off #about .ap-signature .ap43-letter-p{animation:none!important;stroke-dashoffset:0!important;}

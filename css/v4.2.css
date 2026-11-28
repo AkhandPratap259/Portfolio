@@ -1,0 +1,111 @@
+/* V4.2 — three approved edits only: split skills, theatre filmstrip, kinetic sign-off. */
+/* 01 — the other half of the physics playground shows technology in actual projects. */
+.skills-interactive-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px;align-items:stretch;margin-top:14px}
+.skills-interactive-grid>.gravity-panel,.skills-interactive-grid>.skill-in-use{min-width:0;min-height:0}
+.skills-gravity{display:flex;flex-direction:column}
+.skills-gravity .gravity-head{display:block;padding:17px 18px}
+.skills-gravity .gravity-head .mono{font-size:.56rem;letter-spacing:.07em}
+.skills-gravity .gravity-head p{font-size:.7rem;margin:4px 0 11px}
+.skills-gravity .gravity-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.skills-gravity .gravity-controls button{min-width:0;min-height:44px;padding:7px 3px;font-size:clamp(.38rem,.55vw,.61rem);letter-spacing:-.01em;line-height:1.2;white-space:normal}
+.skills-gravity .physics-world{height:430px;flex:1;min-height:370px}
+.skills-gravity .physics-watermark{font-size:clamp(4rem,7vw,7.5rem);left:4%}
+.skills-gravity .physics-tile{padding:8px 11px;font-size:clamp(.66rem,.78vw,.77rem);min-height:42px}
+.skills-gravity .gravity-footer{padding:12px 13px;gap:7px;font-size:.49rem;flex-wrap:wrap}
+.skill-in-use{border:1px solid #58775c;background:linear-gradient(170deg,#101b19 10%,#13231a 68%,#0c1719 100%);padding:clamp(14px,1.55vw,24px);display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate;gap:0}
+.skill-in-use::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.6;background-image:linear-gradient(#e1ff9b0b 1px,transparent 1px),linear-gradient(90deg,#e1ff9b0b 1px,transparent 1px);background-size:33px 33px}
+.skill-use-head{display:flex;align-items:start;justify-content:space-between;gap:10px}
+.skill-use-eyebrow,.skill-use-live{color:#baf278;font-size:.52rem;letter-spacing:.06em}
+.skill-use-live{color:#e6edd9;white-space:nowrap;margin-top:3px}
+.skill-use-head h3{font-weight:800;letter-spacing:-.07em;line-height:.95;font-size:clamp(2.05rem,3.1vw,3.85rem);margin-top:12px}
+.skill-use-head h3 em{font-family:var(--font-serif);font-weight:400;color:#c5fa53}
+.skill-use-intro{font-size:.76rem;color:#c5cfc2;line-height:1.5;max-width:440px;margin:13px 0 17px}
+.skill-tech-track{display:flex;align-items:center;gap:6px;padding-bottom:17px;min-width:0}
+.skill-tech-track button{border:1px solid #506b58;background:#182823;color:#eaf5df;min-height:43px;padding:6px 9px;display:flex;align-items:center;justify-content:center;gap:5px;font:.56rem var(--font-mono);white-space:nowrap;flex:0 1 auto;min-width:0;cursor:pointer}
+.skill-tech-track button:hover,.skill-tech-track button[aria-pressed=true]{background:#d4ff64;color:#0e190e;border-color:#d4ff64}
+.skill-tech-icon{font-weight:900;font-size:1rem}
+.skill-track-line{flex:1 1 10px;min-width:5px;height:1px;background:#bfff65;position:relative}
+.skill-track-line:after{content:'';position:absolute;right:-2px;top:-3px;width:7px;height:7px;border-radius:50%;background:#bfff65}
+.skill-use-frame{border:1px solid #7c9874;background:#0c1218;box-shadow:6px 8px 0 #060a0c;overflow:hidden;min-width:0;position:relative}
+.skill-use-browserhead{background:#1c2a25;color:#c3dac4;border-bottom:1px solid #536954;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;font-size:.45rem;min-width:0}
+.skill-use-browserhead>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.skill-window-dots{letter-spacing:2px;color:#c6fd4d;white-space:nowrap}
+.skill-realtime{white-space:nowrap;color:#d3e1c1}
+.skill-use-image-button{display:block;width:100%;position:relative;background:#0b1521;aspect-ratio:1280/800;overflow:hidden;cursor:pointer;padding:0}
+.skill-use-image-button img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.skill-use-hover{position:absolute;bottom:12px;left:12px;color:#e9f9dd;background:#111c17eb;border:1px solid #a2d25b;padding:8px 10px;font:.59rem var(--font-mono);opacity:0;transform:translateY(7px);transition:opacity .16s,transform .16s}
+.skill-use-image-button:hover .skill-use-hover,.skill-use-image-button:focus-visible .skill-use-hover{opacity:1;transform:none}
+.skill-use-bottom{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-top:19px;min-width:0}
+.skill-use-current{font-size:.54rem;color:#c4fb63}
+.skill-use-bottom h4{font-size:clamp(1.65rem,2.5vw,2.8rem);letter-spacing:-.065em;line-height:1.1;margin:6px 0}
+.skill-use-bottom p{font-size:.73rem;color:#c8d9c4;line-height:1.55}
+.skill-use-source{border:1px solid #bde46d;width:48px;height:48px;display:grid;place-items:center;flex-shrink:0;font-size:1.5rem;color:#dcfbcb}
+.skill-use-source:hover{background:var(--signal);color:#10170e}
+.skill-use-caption{font-size:.49rem;color:#abbea6;margin-top:auto;padding-top:17px;line-height:1.5}
+.skill-use-frame.is-changing img{animation:skillImgSwitch .23s ease-out}
+@keyframes skillImgSwitch{from{opacity:.45;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* 02 — project theatre filmstrip; no cinematic-scale rotations on switching. */
+.theatre-film-sweep{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent 12%,#d5ff5444 48%,transparent 83%);transform:translateX(-100%)}
+.theatre-film-sweep.playing{animation:filmSweep .66s ease-out both}
+@keyframes filmSweep{0%{opacity:0;transform:translateX(-100%)}29%{opacity:.42}100%{opacity:0;transform:translateX(100%)}}
+.theatre-photo>img.theatre-incoming{position:absolute;inset:0;z-index:3;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none;transform:translateX(100%)}
+.theatre-pagination{display:flex;gap:7px;overflow-x:auto;max-width:min(100%,700px);min-width:0;scrollbar-width:thin;scrollbar-color:#88ad68 #17241f;padding:7px 2px;scroll-snap-type:x proximity}
+.theatre-pagination button.theatre-filmthumb{min-width:88px;width:clamp(88px,8.7vw,125px);height:auto;min-height:76px;display:block;position:relative;padding:3px;border:1px solid #56765d;border-radius:0;background:#0a1419;flex-shrink:0;scroll-snap-align:center;cursor:pointer;text-align:left}
+.theatre-pagination button.theatre-filmthumb:before{display:none!important}
+.theatre-pagination button.theatre-filmthumb img{display:block;width:100%;aspect-ratio:1280/800;object-fit:cover;object-position:top;filter:saturate(.68);opacity:.67}
+.theatre-pagination button.theatre-filmthumb span{display:block;font:.49rem var(--font-mono);color:#d8e6d3;padding:5px 2px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.theatre-pagination button.theatre-filmthumb.active{border-color:var(--signal);box-shadow:0 0 0 1px var(--signal);background:#23321e}
+.theatre-pagination button.theatre-filmthumb.active img{filter:none;opacity:1}
+.theatre-pagination button.theatre-filmthumb:hover,.theatre-pagination button.theatre-filmthumb:focus-visible{border-color:#e0ff8c;outline-offset:3px}
+.theatre-pagination button.theatre-filmthumb:focus-visible{outline:2px solid #d4ff64}
+.theatre-pager{min-width:0;flex:1 1 600px}.theatre-tools{flex:0 1 auto}
+.theatre-bottom{align-items:center;gap:14px}
+/* 03 — Magnetic footer sign-off, reassembling from AKHAND into AP. */
+.footer-signoff{position:relative;margin:clamp(44px,7vw,85px) 0 40px;padding:30px 0 22px;overflow:hidden;isolation:isolate}
+.footer-signoff:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 37% 74% at var(--fx,50%) var(--fy,50%),#c1ff4830,transparent 75%);opacity:.9}
+.footer-signoff-overline{font-size:.54rem;color:#aebda6;letter-spacing:.15em;display:block;text-align:center}
+.footer.footer .footer-signature{border:0;background:transparent;display:block;margin:14px auto 10px;padding:0;position:relative;width:100%;height:clamp(115px,22vw,300px);overflow:visible;cursor:pointer;line-height:1;-webkit-tap-highlight-color:transparent}
+.footer-signature:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.footer-word{display:flex;justify-content:center;align-items:center;gap:0;position:absolute;inset:0;white-space:nowrap;overflow:visible}
+.footer-glyph{display:inline-block;position:relative;color:transparent;-webkit-text-stroke:1px #7a8276;font-size:clamp(4rem,16.2vw,17rem);font-weight:850;letter-spacing:-.11em;transform:translate3d(0,0,0);will-change:transform;line-height:1}
+.footer-glyph .footer-outline{display:inline-block}
+.footer-glyph .footer-lit{position:absolute;left:0;top:0;color:#c5fd55;-webkit-text-stroke:0;opacity:0;text-shadow:0 0 25px #bbff4355;pointer-events:none}
+.footer-glyph.footer-period{color:var(--signal);-webkit-text-stroke:1px var(--signal)}
+.footer-ap-mark{position:absolute;left:50%;top:50%;height:min(98%,245px);width:min(55%,420px);transform:translate(-50%,-50%) scale(.84);opacity:0;pointer-events:none;filter:drop-shadow(0 12px 35px #bbff4b4c)}
+.footer-signoff-under{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.57rem;color:#b8d6a3;border-top:1px solid #536044;padding-top:16px}
+.footer-signoff-under #footer-signature-message{color:#dbf5c6}
+.footer-signature[aria-pressed=true] .footer-word{pointer-events:none}
+@media(max-width:1200px){.skills-gravity .gravity-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.skill-tech-track button{font-size:.49rem;padding:6px 7px}.skill-use-head h3{font-size:clamp(1.9rem,3.2vw,3rem)}}
+@media(max-width:970px){.skills-interactive-grid{grid-template-columns:1fr;max-width:710px;margin-inline:auto}.skills-gravity .gravity-controls{grid-template-columns:repeat(5,minmax(0,1fr))}.skills-gravity .physics-world{height:395px;flex:auto}.skill-in-use{min-height:0}.skill-use-head h3{font-size:clamp(2.8rem,5vw,4.3rem)}.skill-tech-track button{font-size:.62rem}}
+@media(max-width:760px){.theatre-pager{flex:1 1 100%}.theatre-pagination{order:0;width:auto;max-width:100%;justify-content:flex-start}.theatre-pagination button.theatre-filmthumb{min-width:98px;width:98px;min-height:78px}.theatre-bottom .theatre-tools{flex:1 1 100%}}
+@media(max-width:520px){.skills-interactive-grid{gap:12px}.skills-gravity .gravity-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.skills-gravity .gravity-controls #attract{grid-column:1/-1}.skills-gravity .physics-world{height:380px;min-height:380px}.skill-use-head{display:block}.skill-use-live{display:block;margin-top:8px}.skill-use-head h3{font-size:clamp(2.7rem,11vw,4.2rem)}.skill-tech-track{gap:3px}.skill-track-line{min-width:3px;flex-basis:5px}.skill-tech-track button{font-size:.43rem;padding:6px 5px;gap:3px}.skill-tech-icon{font-size:.79rem}.skill-use-browserhead{font-size:.4rem}.skill-realtime{display:none}.skill-use-bottom h4{font-size:2.25rem}.theatre-pagination{overflow-x:auto}.theatre-pagination button.theatre-filmthumb{min-width:87px;width:87px}.footer-signoff{margin:30px 0}.footer.footer .footer-signature{height:clamp(105px,25vw,160px)}.footer-glyph{font-size:clamp(3.8rem,15.6vw,6rem)}.footer-signoff-overline,.footer-signoff-under{font-size:.48rem}.footer-signoff-under span:last-child{display:none}.footer-ap-mark{width:69%}}
+@media(max-width:350px){.skill-tech-track button{font-size:.38rem}.skills-gravity .gravity-controls button{font-size:.58rem}.footer-glyph{font-size:15.1vw}}
+/* When motion is disabled, content remains available, interactive and visually readable. */
+html.motion-off .skill-use-frame.is-changing img{animation:none}
+html.motion-off .theatre-film-sweep{animation:none;display:none}
+html.motion-off .footer-glyph{transform:none!important}
+html.motion-off .footer-glyph .footer-lit{opacity:0!important}
+html.motion-off .footer-signature[aria-pressed=true] .footer-word{opacity:0!important}
+html.motion-off .footer-signature[aria-pressed=true] .footer-ap-mark{opacity:1!important;transform:translate(-50%,-50%) scale(1)!important}
+@media(prefers-reduced-motion:reduce){.skill-use-frame.is-changing img{animation:none}.theatre-film-sweep{display:none}.footer-glyph{transform:none!important}.footer-glyph .footer-lit{opacity:0!important}}
+/* Explicit screenshot dimensions override HTML width/height attributes in the filmstrip. */
+.theatre-pagination button.theatre-filmthumb{height:99px;min-height:99px;max-height:99px;overflow:hidden}
+.theatre-pagination button.theatre-filmthumb img{height:71px;max-height:71px;width:100%;object-fit:cover;object-position:top;aspect-ratio:1280/800}
+.theatre-pagination button.theatre-filmthumb span{padding:5px 2px 0}
+.footer-glyph{font-size:clamp(4rem,14vw,16rem);letter-spacing:-.052em}
+@media(max-width:520px){.theatre-pagination button.theatre-filmthumb{height:88px;min-height:88px;max-height:88px}.theatre-pagination button.theatre-filmthumb img{height:62px;max-height:62px}.footer-glyph{font-size:clamp(3.5rem,13.8vw,6rem);letter-spacing:-.05em}}
+@media(max-width:350px){.footer-glyph{font-size:13.5vw}}
+/* Readability pass for the newly introduced controls and small annotations. */
+.skills-gravity .gravity-controls button{font-size:.61rem}
+.skill-use-eyebrow,.skill-use-live{font-size:.61rem}
+.skill-use-browserhead{font-size:.56rem}
+.skill-use-current{font-size:.63rem}
+.skill-use-caption{font-size:.61rem}
+.skill-tech-track button{font-size:.58rem}
+.theatre-pagination button.theatre-filmthumb span{font-size:.57rem}
+@media(max-width:520px){.skills-gravity .gravity-controls button{font-size:.63rem}.skill-tech-track button{font-size:.53rem}.skill-use-browserhead{font-size:.52rem}.footer-signoff-under{font-size:.56rem}}
+/* Keep filmstrip arrows visible at both edges on narrow screens. */
+.theatre-pager{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;flex:1 1 530px}
+.theatre-pager>.theatre-pagination{order:0!important;width:100%;max-width:100%;min-width:0;justify-content:flex-start}
+.theatre-pager>button{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center}
+@media(max-width:760px){.theatre-pager{width:100%;flex:1 1 100%;grid-template-columns:44px minmax(0,1fr) 44px}.theatre-pager>.theatre-pagination{order:0!important}}

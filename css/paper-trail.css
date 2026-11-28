@@ -1,0 +1,7 @@
+/* Pointer-only paper scraps. Never participate in hit-testing or layout. */
+#paper-trail-layer{position:fixed;inset:0;width:0;height:0;pointer-events:none!important;z-index:295;overflow:visible;contain:layout style}
+.paper-scrap{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:7px;padding:7px 11px 8px 9px;white-space:nowrap;background:#f4f0e6;color:#151b16;box-shadow:1px 5px 0 #1017102c,2px 9px 15px #0008;font:700 10px/1.25 var(--font-mono,ui-monospace,monospace);letter-spacing:.035em;transform-origin:50% 50%;clip-path:polygon(0% 13%,6% 10%,8% 0%,18% 4%,27% 0%,36% 3%,44% 0%,56% 5%,64% 1%,74% 5%,83% 1%,91% 5%,100% 0%,98% 18%,100% 29%,97% 42%,100% 54%,97% 68%,100% 83%,97% 100%,85% 96%,73% 100%,62% 96%,51% 100%,42% 96%,31% 100%,20% 95%,10% 100%,0% 95%,3% 82%,0% 71%,2% 58%,0% 43%,3% 29%);opacity:0;will-change:transform,opacity;user-select:none;contain:layout style paint}
+.paper-scrap .scrap-icon{font-size:15px;color:#3d651f;line-height:1;min-width:13px;text-align:center}
+.paper-scrap .scrap-text{display:block}
+html.motion-off #paper-trail-layer{display:none!important}
+@media (pointer:coarse),(prefers-reduced-motion:reduce){#paper-trail-layer{display:none!important}}

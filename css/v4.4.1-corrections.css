@@ -1,0 +1,14 @@
+/* V4.4.1: targeted hero legibility corrections only. */
+/* The orbit must not be hidden by floating preview cards as labels traverse their path. */
+.hero-art .orbit{z-index:5}
+/* Bound the screenshot to the card frame. The screenshot is a genuine tight crop. */
+.hero-art .stage-card-content{display:block;flex:1;min-height:0;min-width:0;overflow:hidden;position:relative;border:1px solid #708879;background:#101826}
+.hero-art .stage-card-content img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;max-width:none}
+.hero-art .stage-card .card-index,.hero-art .stage-card .stage-card-foot{flex-shrink:0}
+/* Ensure orbit tags never disappear behind the card's edge or low-opacity lighting. */
+.hero-art .orbit-node{opacity:1!important}
+@media(max-width:520px){.hero-art .stage-card-content{border-width:1px}}
+
+/* Earlier V4 mobile rules scaled the orbit without its centering translation.
+   Restore translation first so all orbit tags remain inside the art panel. */
+@media(max-width:520px){.hero-art .orbit{transform:translate(-50%,-50%) scale(.82)!important}}

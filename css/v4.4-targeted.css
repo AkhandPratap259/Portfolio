@@ -1,0 +1,116 @@
+/* V4.4 — only the requested changes: page slide, Deep Dive motion, theme, eyes, navbar AP. */
+
+/* The Theatre moves a complete page horizontally — no mosaic or fractured tiles. */
+.theatre-photo{overflow:hidden;isolation:isolate}
+.theatre-photo>.theatre-page-outgoing{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:4;pointer-events:none;will-change:transform}
+.theatre-photo.is-page-sliding>#theatre-image{will-change:transform}
+.theatre-photo .theatre-film-sweep{display:none!important}
+
+/* Deep Dive — images react on hover, and content enters as one fluid composition. */
+#featured-projects .feature-preview{isolation:isolate}
+#featured-projects .feature-preview .project-real-image{transition:transform .62s cubic-bezier(.19,1,.22,1),filter .62s ease;transform-origin:50% 40%}
+#featured-projects .feature-card:hover .project-real-image,
+#featured-projects .feature-card:focus-within .project-real-image{transform:scale(1.055) translateY(-1.5%);filter:saturate(1.1) contrast(1.035)}
+#featured-projects .feature-preview::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(214,255,121,.18) 50%,transparent 68%);opacity:0;transform:translateX(-85%);transition:transform .7s cubic-bezier(.17,.75,.22,1),opacity .45s ease}
+#featured-projects .feature-card:hover .feature-preview::after,
+#featured-projects .feature-card:focus-within .feature-preview::after{opacity:1;transform:translateX(80%)}
+#featured-projects .feature-info>*{transition:opacity .42s ease,translate .42s cubic-bezier(.19,1,.22,1)}
+#featured-projects .feature-card:hover .feature-info h3,
+#featured-projects .feature-card:focus-within .feature-info h3{translate:0 -5px}
+#featured-projects .feature-card:hover .feature-info>p,
+#featured-projects .feature-card:focus-within .feature-info>p{translate:0 -2px}
+.detail-overlay:not([hidden]){opacity:1;transition:opacity .3s ease}
+.detail-overlay:not([hidden]) .detail-dialog{opacity:0;transform:translateY(22px);transition:transform .4s cubic-bezier(.19,1,.22,1),opacity .35s ease}
+.detail-overlay:not([hidden]).deep-open .detail-dialog{opacity:1;transform:translateY(0)}
+.detail-overlay .detail-preview .project-real-image{transition:transform .55s cubic-bezier(.19,1,.22,1)}
+.detail-overlay .detail-preview:hover .project-real-image{transform:scale(1.04)}
+
+/* Navbar: the identical AP mark from About, scaled and animated. */
+.brand .nav-ap-signature{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 43px;width:43px;height:43px;margin-right:8px;filter:drop-shadow(0 2px 6px rgba(160,215,80,.25))}
+.nav-ap-signature svg{width:100%;height:100%;display:block;overflow:visible}
+.nav-ap-fallback{font-weight:900;letter-spacing:-.16em;color:var(--signal);font-size:1.1rem}
+.nav-ap-signature .ap43-dial{transform-origin:160px 160px;animation:ap43-turn 28s linear infinite}
+.nav-ap-signature .ap43-orbit{transform-origin:160px 160px;animation:ap43-orbit 8s linear infinite}
+.nav-ap-signature .ap43-satellite{transform-origin:160px 160px;animation:ap43-turn 11s linear infinite reverse}
+.nav-ap-signature .ap43-letter-a,.nav-ap-signature .ap43-letter-p{stroke-dasharray:450;stroke-dashoffset:0}
+.brand:hover .nav-ap-signature .ap43-orbit,.brand:focus-visible .nav-ap-signature .ap43-orbit{animation-duration:3.5s}
+
+/* Small, nonblocking eyes anchored to the bottom edge. */
+.watching-eyes{position:fixed;left:clamp(12px,2.4vw,34px);right:auto;bottom:-9px;z-index:170;width:102px;height:49px;pointer-events:none;user-select:none;opacity:.92;filter:drop-shadow(0 -4px 14px rgba(0,0,0,.25))}
+.eyes-lid{position:relative;width:100%;height:100%;display:flex;gap:4px;align-items:flex-end;justify-content:center;border-radius:50% 50% 0 0;background:#17201c;border:1px solid #8daa69;border-bottom:0;padding:5px 7px 6px}
+.eye{position:relative;width:39px;height:39px;border-radius:50% 50% 42% 42%;background:#f6f8eb;border:2px solid #4b604a;overflow:hidden;flex-shrink:0}
+.eye-pupil{position:absolute;width:16px;height:19px;left:calc(50% - 8px);top:calc(50% - 9.5px);border-radius:50%;background:#1b291e;transform:translate3d(0,0,0);will-change:transform}
+.eye-pupil::after{content:"";position:absolute;top:3px;left:4px;width:5px;height:5px;border-radius:50%;background:#fff}
+@media(max-width:520px){.watching-eyes{width:78px;height:38px;left:8px;right:auto;bottom:-7px}.eyes-lid{gap:2px;padding:3px 4px 4px}.eye{width:30px;height:30px}.eye-pupil{width:13px;height:15px;left:calc(50% - 6.5px);top:calc(50% - 7.5px)}}
+
+/* Theme toggle remains available in desktop and mobile navigation. */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:70px;padding:7px 10px;background:transparent;color:#e6f2db;border:1px solid #6b8763;font:.65rem var(--font-mono);cursor:pointer}
+.theme-toggle:hover,.theme-toggle:focus-visible{background:var(--signal);color:#17200f;border-color:var(--signal)}
+.theme-icon{font-size:1.24rem;line-height:1}
+@media(max-width:850px){.nav-actions{gap:7px}.theme-toggle{min-width:44px;width:44px;padding:6px}.theme-label{display:none}.brand .nav-ap-signature{width:37px;height:37px;flex-basis:37px;margin-right:3px}}
+@media(max-width:365px){.brand{font-size:1rem}.brand .nav-ap-signature{width:32px;height:32px;flex-basis:32px}.nav-actions{gap:5px}}
+
+/* Whole-site daylight palette. Screenshots, game images and the monogram art remain unfiltered. */
+html[data-theme="light"]{color-scheme:light;--day-bg:#f5f7ed;--day-soft:#e9efe3;--day-panel:#fffef9;--day-ink:#182c22;--day-muted:#486050;--day-rule:#b9c8b4;--signal-dark:#37651a}
+html[data-theme="light"],html[data-theme="light"] body{background:var(--day-bg);color:var(--day-ink)}
+html[data-theme="light"] .section,html[data-theme="light"] .light,html[data-theme="light"] .dark,html[data-theme="light"] .about-section,html[data-theme="light"] .projects-section,html[data-theme="light"] .beyond-section,html[data-theme="light"] .terminal-section,html[data-theme="light"] .contact-section,html[data-theme="light"] .footer{background:var(--day-bg);color:var(--day-ink);border-color:var(--day-rule)}
+html[data-theme="light"] .hero{background:radial-gradient(ellipse at 86% 50%,#dbe6d0 0%,#f4f7ed 60%,#f9f9f2 100%);color:var(--day-ink)}
+html[data-theme="light"] .giant-outline{-webkit-text-stroke-color:#72965f;opacity:.23}
+html[data-theme="light"] .hero-name{color:var(--day-ink);text-shadow:none}
+html[data-theme="light"] .hero-description,html[data-theme="light"] .hero-eyebrow,html[data-theme="light"] .hero-bottom-meta,html[data-theme="light"] .hero-system-status,html[data-theme="light"] .hero-role{color:#304535}
+html[data-theme="light"] .site-header,html[data-theme="light"] .site-header.scrolled{background:rgba(249,251,242,.97);color:var(--day-ink);border-bottom:1px solid var(--day-rule)}
+html[data-theme="light"] .brand,html[data-theme="light"] .desktop-nav a,html[data-theme="light"] .nav-shortcut,html[data-theme="light"] .theme-toggle{color:var(--day-ink)}
+html[data-theme="light"] .desktop-nav a:hover,html[data-theme="light"] .desktop-nav a.active{color:#426c19}
+html[data-theme="light"] .menu-toggle{color:var(--day-ink);border-color:var(--day-rule)}
+html[data-theme="light"] .mobile-menu{background:var(--day-bg);color:var(--day-ink)}
+html[data-theme="light"] .mobile-menu nav a{border-color:var(--day-rule)}
+html[data-theme="light"] .section-heading,html[data-theme="light"] .about-statement,html[data-theme="light"] .about-description,html[data-theme="light"] .aside-facts p,html[data-theme="light"] .section-sub,html[data-theme="light"] .timeline-item p,html[data-theme="light"] .education-index p,html[data-theme="light"] .eyebrow,html[data-theme="light"] .mono{color:var(--day-ink)}
+html[data-theme="light"] .accent,html[data-theme="light"] .accent-paper,html[data-theme="light"] .section-heading em,html[data-theme="light"] .about-statement em,html[data-theme="light"] .feature-info h3 span{color:#416a15}
+html[data-theme="light"] .section-topline,html[data-theme="light"] .timeline-item,html[data-theme="light"] .education-index article,html[data-theme="light"] .project-controls,html[data-theme="light"] .project-row{border-color:var(--day-rule)}
+html[data-theme="light"] .system-rail{color:#526b50}
+html[data-theme="light"] .v4-sequence-section{background:var(--day-soft);color:var(--day-ink)}
+html[data-theme="light"] .seq-lead-grid>p{color:var(--day-muted)}
+html[data-theme="light"] .seq-sticky{background:radial-gradient(ellipse at 73% 45%,#e5efdc,#f8faf3 75%);border-color:var(--day-rule)}
+html[data-theme="light"] .seq-heading>.mono,html[data-theme="light"] .seq-heading>p,html[data-theme="light"] .seq-heading h3,html[data-theme="light"] .seq-signal{color:var(--day-ink)}
+html[data-theme="light"] .seq-bottom{background:linear-gradient(#f5f9efdc,#e9f1e5ee);border-color:var(--day-rule)}
+html[data-theme="light"] .seq-milestones span{color:#627c60}
+html[data-theme="light"] .seq-milestones span.active,html[data-theme="light"] .seq-controls>.mono{color:#315c13}
+html[data-theme="light"] .seq-controls button,html[data-theme="light"] .seq-controls a{background:#e5ebd9;color:var(--day-ink);border-color:#8caa86}
+html[data-theme="light"] .feature-card,html[data-theme="light"] .feature-card:nth-child(2n){background:var(--day-panel);border-color:var(--day-rule);box-shadow:8px 9px 0 #dce5d6}
+html[data-theme="light"] .feature-info h3,html[data-theme="light"] .feature-info>p,html[data-theme="light"] .feature-index,html[data-theme="light"] .feature-info .tag{color:var(--day-ink)}
+html[data-theme="light"] .feature-info .tag{border-color:var(--day-rule)}
+html[data-theme="light"] .feature-info .source-link{color:#386a22}
+html[data-theme="light"] .v4-theatre{background:linear-gradient(145deg,#e9f0e3,#f5f8ed);border-color:#a0b99c;box-shadow:9px 10px 0 #dae4d5}
+html[data-theme="light"] .theatre-top,html[data-theme="light"] .theatre-index,html[data-theme="light"] .theatre-copy h3,html[data-theme="light"] .theatre-copy>p:not(.mono),html[data-theme="light"] .theatre-top .mono{color:var(--day-ink)}
+html[data-theme="light"] .theatre-top{border-color:var(--day-rule)}
+html[data-theme="light"] .theatre-tech span,html[data-theme="light"] .theatre-actions a{border-color:#a6b9a0;color:var(--day-ink)}
+html[data-theme="light"] .skill-in-use{background:linear-gradient(155deg,#e7f1df,#f8fbf3);border-color:#92ae8b;color:var(--day-ink)}
+html[data-theme="light"] .skill-use-head h3,html[data-theme="light"] .skill-use-intro,html[data-theme="light"] .skill-use-bottom p,html[data-theme="light"] .skill-use-bottom h4,html[data-theme="light"] .skill-use-current,html[data-theme="light"] .skill-use-live,html[data-theme="light"] .skill-use-eyebrow,html[data-theme="light"] .skill-use-caption{color:var(--day-ink)}
+html[data-theme="light"] .skill-use-head h3 em{color:#46751a}
+html[data-theme="light"] .skill-tech-track button{background:#edf3e8;border-color:#b2c7ad;color:var(--day-ink)}
+html[data-theme="light"] .skill-tech-track button[aria-pressed=true]{background:#d9ff65;color:#1d2e1e}
+html[data-theme="light"] .skill-use-source{color:#375f16;border-color:#77976c}
+html[data-theme="light"] .gravity-panel,html[data-theme="light"] .skill-index-card{background:#e9f0e5;color:var(--day-ink);border-color:var(--day-rule)}
+html[data-theme="light"] .gravity-head,html[data-theme="light"] .gravity-footer{color:var(--day-ink);background:#e9f0e5}
+html[data-theme="light"] .project-row:hover,html[data-theme="light"] .project-row:focus-within{background:#e9f0e5}
+html[data-theme="light"] .project-title,html[data-theme="light"] .project-category,html[data-theme="light"] .project-no,html[data-theme="light"] .filter-chip,html[data-theme="light"] .search-wrap input{color:var(--day-ink)}
+html[data-theme="light"] .filter-chip{border-color:var(--day-rule)}
+html[data-theme="light"] .filter-chip.active,html[data-theme="light"] .filter-chip:hover{background:var(--day-ink);color:var(--day-panel)}
+html[data-theme="light"] .aware-card,html[data-theme="light"] .terminal-window{border-color:var(--day-rule)}
+html[data-theme="light"] .contact-heading,html[data-theme="light"] .email-link,html[data-theme="light"] .contact-form,html[data-theme="light"] .contact-form label,html[data-theme="light"] .social-row a{color:var(--day-ink)}
+html[data-theme="light"] .contact-form input,html[data-theme="light"] .contact-form textarea{color:var(--day-ink);border-color:var(--day-rule)}
+html[data-theme="light"] .contact-form .form-note,html[data-theme="light"] .copy-status{color:var(--day-muted)}
+html[data-theme="light"] .footer-top,html[data-theme="light"] .footer-bottom,html[data-theme="light"] .footer-signoff-overline,html[data-theme="light"] .footer-signoff-under,html[data-theme="light"] .footer-signoff-under #footer-signature-message{color:var(--day-ink);border-color:var(--day-rule)}
+html[data-theme="light"] .motion-toggle,html[data-theme="light"] .footer-top-link{color:var(--day-ink)}
+html[data-theme="light"] .footer-glyph{-webkit-text-stroke-color:#5e6d5c}
+html[data-theme="light"] .footer-glyph .footer-lit{color:#41691d}
+html[data-theme="light"] .play-dock button{background:var(--day-panel);color:var(--day-ink);border-color:#a6bb9d}
+html[data-theme="light"] .nav-ap-signature{filter:drop-shadow(0 2px 6px rgba(40,85,38,.18))}
+html[data-theme="light"] .eye{border-color:#5d7d54}
+html[data-theme="light"] .eyes-lid{background:#e3efda;border-color:#80a477}
+/* Explicitly keep overlays, actual project screenshots and terminal simulated shell readable. */
+html[data-theme="light"] .terminal-window,html[data-theme="light"] .detail-dialog,html[data-theme="light"] .palette-dialog,html[data-theme="light"] .shot-panel{color:inherit}
+@media(prefers-reduced-motion:reduce){#featured-projects .feature-preview .project-real-image,#featured-projects .feature-preview::after,#featured-projects .feature-info>*,.detail-overlay .detail-dialog{transition:none!important;transform:none!important}}
+html.motion-off #featured-projects .feature-preview .project-real-image,html.motion-off #featured-projects .feature-preview::after,html.motion-off #featured-projects .feature-info>*,html.motion-off .detail-overlay .detail-dialog{transition:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.nav-ap-signature .ap43-dial,.nav-ap-signature .ap43-orbit,.nav-ap-signature .ap43-satellite{animation:none!important}}
+html.motion-off .nav-ap-signature .ap43-dial,html.motion-off .nav-ap-signature .ap43-orbit,html.motion-off .nav-ap-signature .ap43-satellite{animation:none!important}
