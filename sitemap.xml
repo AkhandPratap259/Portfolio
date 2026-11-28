@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CONFIGURATION TEMPLATE: Run `python tools/set-production-url.py https://your-real-domain` before publishing. -->
+<!-- .example is a reserved, deliberately non-deployed hostname; do not submit this template to search engines. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://replace-with-your-domain.example/</loc>
+  </url>
+</urlset>
